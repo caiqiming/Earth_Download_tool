@@ -1,75 +1,41 @@
 # Earthdata Auto Resume
 
-Windows tool for monitoring NASA Earthdata Download. When the download state changes to `Interrupted` and the `Resume` button appears, the tool automatically clicks `Resume`.
+一个 Windows 小工具：监测 Earthdata Download 的下载状态；当下载显示 `Interrupted` 且出现 `Resume` 按钮时，自动点击 `Resume` 继续下载。
 
-## Features
+## 功能
 
-- Detects the `Earthdata Download` window.
-- Prints status logs in the terminal.
-- Recognizes two states:
-  - `Downloading` + `Pause`: download is running.
-  - `Interrupted` + `Resume`: download is interrupted and should be resumed.
-- Automatically clicks `Resume` when interruption is detected.
+- 检测 `Downloading + Pause`：仅记录下载正在进行。
+- 检测 `Interrupted + Resume`：自动恢复下载。
+- 检测 `Complete`：自动结束监测程序。
+- 默认每 10 秒检查一次。
+- 优先通过 Windows 控件调用 Resume，不依赖鼠标坐标。
 
-## Run From Python
+## 代码说明
 
-Install dependencies once:
+- earthdata_auto_resume.py（源代码）
+- build_windows.bat（打包文件）
+- dist\EarthdataAutoResume.exe（生成的软件）
 
-```powershell
-python -m pip install -r requirements.txt
-```
+## 使用方法
 
-Run:
+1. 安装并打开 Earthdata Download。
+2. 在 Earthdata Download 中启动下载任务。
+3. 下载 [EarthdataAutoResume.exe](../../releases)。
+4. 双击运行 `EarthdataAutoResume.exe`。
+5. 保持 Earthdata Download 正在运行；程序会在终端中输出检测状态。
+6. 下载完成后，工具自动退出；也可以在终端按 `Ctrl+C` 手动停止。
 
-```powershell
-python earthdata_auto_resume.py --interval 3
-```
+## 注意事项
 
-Test without clicking:
+- 本工具仅支持 Windows。
+- 若 Earthdata Download 以管理员身份运行，也请以管理员身份运行本工具。
+- 使用前请确保 Earthdata Download 已打开，且有下载任务。
+- 如果软件界面更新导致文字或控件名称变化，可能需要更新脚本。
 
-```powershell
-python earthdata_auto_resume.py --interval 3 --dry-run
-```
+## 从源码运行
 
-## Build Windows EXE
+需要 Python 3.9 或更高版本：
 
-Double-click `build_windows.bat`, or run:
-
-```powershell
-.\build_windows.bat
-```
-
-After building, the executable will be here:
-
-```text
-dist\EarthdataAutoResume.exe
-```
-
-Users can run the `.exe` directly. Keep Earthdata Download open while this tool is running.
-
-## Upload To GitHub
-
-1. Create a new GitHub repository, for example `earthdata-auto-resume`.
-2. Open a terminal in this folder.
-3. Run:
-
-```powershell
-git init
-git add .
-git commit -m "Initial Earthdata auto resume tool"
-git branch -M main
-git remote add origin https://github.com/YOUR_NAME/earthdata-auto-resume.git
-git push -u origin main
-```
-
-4. To share the `.exe`, create a GitHub Release and upload:
-
-```text
-dist\EarthdataAutoResume.exe
-```
-
-## Notes
-
-- This tool is designed for Windows.
-- If Earthdata Download is run as administrator, run this tool as administrator too.
-- If the app UI language or button text changes, update the text constants in `earthdata_auto_resume.py`.
+```bash
+pip install -r requirements.txt
+python earthdata_auto_resume.py
