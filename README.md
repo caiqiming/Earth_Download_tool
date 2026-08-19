@@ -1,5 +1,3 @@
-<img width="795" height="1031" alt="image" src="https://github.com/user-attachments/assets/012e839a-6dbd-4ed1-a75f-9458e4027297" /># Earthdata Auto Resume
-
 这是一个 Windows 自动化小工具，用于解决 NASA Earthdata Download 下载任务因网络波动而中断的问题。
 它基于 Python 和 pywinauto 读取 Earthdata Download 的 Windows 界面状态：正常下载时识别 Downloading + Pause 并持续监测；当检测到 Interrupted + Resume 时，自动触发 Resume 继续下载；识别到 Complete 后自动结束程序。
 项目还提供了 requirements.txt 和 Windows 打包脚本，可将程序打包为独立 .exe，让没有 Python 环境的用户也能运行。
@@ -27,6 +25,7 @@
 5. 保持 Earthdata Download 正在运行；程序会在终端中输出检测状态。
 6. 下载完成后，工具自动退出；也可以在终端按 `Ctrl+C` 手动停止。
 7. 注意：如需修改检查间隔，例如每 20 秒检查一次：python earthdata_auto_resume.py --interval 20
+<img width="795" height="1031" alt="image" src="https://github.com/user-attachments/assets/012e839a-6dbd-4ed1-a75f-9458e4027297" /># Earthdata Auto Resume
 
 ## 注意事项
 
